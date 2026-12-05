@@ -60,6 +60,8 @@ TWEAKS = [
     {"key": "tgextra", "label": "TGExtra", "dev": "TGExtra", "bundle_suffix": "tgextra"},
     {"key": "iqtele", "label": "iQTele", "dev": "iQTele", "bundle_suffix": "iqtele"},
 ]
+SOURCE_CLIENTS = (*CLIENTS.keys(), "leadgram")
+
 COMMON_ENTITLEMENTS = [
     "aps-environment",
     "com.apple.developer.associated-domains",
@@ -204,7 +206,7 @@ def build_client_source(client_key: str, cfg: dict, releases: list[dict]) -> dic
 
 def rebuild_combined_apps():
     all_apps = []
-    for client_key in CLIENTS:
+    for client_key in SOURCE_CLIENTS:
         p = Path(f"{client_key}.json")
         if p.exists():
             data = json.loads(p.read_text(encoding="utf-8"))
@@ -213,8 +215,8 @@ def rebuild_combined_apps():
         "name": "Telegram Tweaks AIO",
         "identifier": "com.mrdrvt99.telegram.aio",
         "apiVersion": "v2",
-        "subtitle": "All Telegram, Swiftgram, Turrit & Nagram Tweaks",
-        "description": "Combined AltStore/ESign/Feather/SideStore source for Telegram, Swiftgram, Turrit, and Nagram (Lead, TGExtra, iQTele).",
+        "subtitle": "All Telegram, Swiftgram, Turrit, Nagram & Leadgram Tweaks",
+        "description": "Combined AltStore/ESign/Feather/SideStore source for Telegram, Swiftgram, Turrit, Nagram, and Leadgram (Lead, TGExtra, iQTele tweaks for supported clients).",
         "iconURL": f"{RAW_BASE}/assets/Telegram.png",
         "website": f"https://github.com/{OWNER}/{REPO}",
         "sourceURL": f"{RAW_BASE}/apps.json",

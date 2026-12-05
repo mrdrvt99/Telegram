@@ -1,0 +1,99 @@
+name: Update Leadgram AltStore Source
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-leadgram-altstore-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Mirror latest Leadgram IPA
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Prepare latest Leadgram IPA
+        id: leadgram
+        run: python3 scripts/leadgram_repo.py --prepare
+
+      - name: Create or update published versioned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.leadgram.outputs.tag }}
+          RELEASE_NAME: ${{ steps.leadgram.outputs.release_name }}
+          ASSET_NAME: ${{ steps.leadgram.outputs.asset_name }}
+        run: |
+          set -euo pipefail
+
+          # A separate permanent tag/release is created for each upstream version.
+          # Existing versions are refreshed in place if this workflow is rerun.
+          if RELEASE_ID=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" --jq '.id' 2>/dev/null); then
+            echo "Updating existing release ${TAG} (ID ${RELEASE_ID})"
+            gh api --method PATCH "repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}" \
+              -f "name=${RELEASE_NAME}" \
+              -F draft=false \
+              -F prerelease=false \
+              -f make_latest=false >/dev/null
+          else
+            echo "Creating published release ${TAG}"
+            gh api --method POST "repos/${GITHUB_REPOSITORY}/releases" \
+              -f "tag_name=${TAG}" \
+              -f "target_commitish=main" \
+              -f "name=${RELEASE_NAME}" \
+              -F draft=false \
+              -F prerelease=false \
+              -f make_latest=false >/dev/null
+          fi
+
+          # Replace the asset on reruns of the same version; never accumulate duplicate IPAs.
+          gh release upload "${TAG}" "${ASSET_NAME}" \
+            --clobber \
+            --repo "${GITHUB_REPOSITORY}"
+
+          echo "release_url=https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Generate Leadgram AltStore JSON
+        env:
+          DOWNLOAD_URL: https://github.com/${{ github.repository }}/releases/download/${{ steps.leadgram.outputs.tag }}/${{ steps.leadgram.outputs.asset_name }}
+        run: python3 scripts/leadgram_repo.py --publish --download-url "$DOWNLOAD_URL"
+
+      - name: Commit and Push AltStore JSONs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add leadgram.json apps.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(altstore): update Leadgram source"
+            git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          else
+            echo "No changes to Leadgram AltStore JSON files."
+          fi
+
+      - name: Job Summary
+        env:
+          TAG: ${{ steps.leadgram.outputs.tag }}
+          VERSION: ${{ steps.leadgram.outputs.version }}
+        run: |
+          {
+            echo '### Leadgram AltStore update complete'
+            echo
+            echo "- Version: \\`${VERSION}\\`"
+            echo "- Published release: [${TAG}](https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG})"
+            echo '- Release is published (not a draft) and is not marked as the latest release.'
+            echo '- AltStore source contains only this version.'
+          } >> "$GITHUB_STEP_SUMMARY"
