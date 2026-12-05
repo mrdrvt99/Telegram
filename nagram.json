@@ -1,0 +1,130 @@
+{
+  "name": "Nagram Tweaks",
+  "identifier": "com.mrdrvt99.nagram",
+  "apiVersion": "v2",
+  "subtitle": "Automated Nagram IPA builds",
+  "description": "AltStore/Feather/SideStore/LiveContainer source for Nagram (Lead, TGExtra, iQTele).",
+  "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Nagram.png",
+  "website": "https://github.com/mrdrvt99/Telegram",
+  "sourceURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/nagram.json",
+  "apps": [
+    {
+      "name": "Nagram (Lead)",
+      "bundleIdentifier": "xyz.nextalone.nagram.lead",
+      "developerName": "Lead",
+      "subtitle": "Nagram + Lead",
+      "localizedDescription": "Nagram pre-patched with Lead.",
+      "category": "social",
+      "version": "13.2.1",
+      "versionDate": "2026-12-05T21:19:19Z",
+      "versionDescription": "Nagram 13.2.1 with Lead",
+      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/nagram-13.2.1/Nagram_13.2.1_Lead_2.0.4.ipa",
+      "size": 136613080,
+      "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Nagram.png",
+      "tintColor": "24A1DE",
+      "screenshotURLs": [],
+      "appPermissions": {
+        "entitlements": [
+          "aps-environment",
+          "com.apple.developer.associated-domains",
+          "com.apple.security.application-groups",
+          "keychain-access-groups",
+          "com.apple.developer.siri",
+          "com.apple.developer.usernotifications.time-sensitive",
+          "com.apple.developer.usernotifications.communication",
+          "get-task-allow"
+        ],
+        "privacy": {}
+      },
+      "versions": [
+        {
+          "version": "13.2.1",
+          "date": "2026-12-05T21:19:19Z",
+          "localizedDescription": "Nagram 13.2.1 with Lead",
+          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/nagram-13.2.1/Nagram_13.2.1_Lead_2.0.4.ipa",
+          "size": 136613080,
+          "minOSVersion": "15.0"
+        }
+      ]
+    },
+    {
+      "name": "Nagram (TGExtra)",
+      "bundleIdentifier": "xyz.nextalone.nagram.tgextra",
+      "developerName": "TGExtra",
+      "subtitle": "Nagram + TGExtra",
+      "localizedDescription": "Nagram pre-patched with TGExtra.",
+      "category": "social",
+      "version": "13.2.1",
+      "versionDate": "2026-12-05T21:19:18Z",
+      "versionDescription": "Nagram 13.2.1 with TGExtra",
+      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/nagram-13.2.1/Nagram_13.2.1_TGExtra_1.7.10.ipa",
+      "size": 135324053,
+      "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Nagram.png",
+      "tintColor": "24A1DE",
+      "screenshotURLs": [],
+      "appPermissions": {
+        "entitlements": [
+          "aps-environment",
+          "com.apple.developer.associated-domains",
+          "com.apple.security.application-groups",
+          "keychain-access-groups",
+          "com.apple.developer.siri",
+          "com.apple.developer.usernotifications.time-sensitive",
+          "com.apple.developer.usernotifications.communication",
+          "get-task-allow"
+        ],
+        "privacy": {}
+      },
+      "versions": [
+        {
+          "version": "13.2.1",
+          "date": "2026-12-05T21:19:18Z",
+          "localizedDescription": "Nagram 13.2.1 with TGExtra",
+          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/nagram-13.2.1/Nagram_13.2.1_TGExtra_1.7.10.ipa",
+          "size": 135324053,
+          "minOSVersion": "15.0"
+        }
+      ]
+    },
+    {
+      "name": "Nagram (iQTele)",
+      "bundleIdentifier": "xyz.nextalone.nagram.iqtele",
+      "developerName": "iQTele",
+      "subtitle": "Nagram + iQTele",
+      "localizedDescription": "Nagram pre-patched with iQTele.",
+      "category": "social",
+      "version": "13.2.1",
+      "versionDate": "2026-12-05T21:19:19Z",
+      "versionDescription": "Nagram 13.2.1 with iQTele",
+      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/nagram-13.2.1/Nagram_13.2.1_iQTele_1.6.ipa",
+      "size": 136129675,
+      "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Nagram.png",
+      "tintColor": "24A1DE",
+      "screenshotURLs": [],
+      "appPermissions": {
+        "entitlements": [
+          "aps-environment",
+          "com.apple.developer.associated-domains",
+          "com.apple.security.application-groups",
+          "keychain-access-groups",
+          "com.apple.developer.siri",
+          "com.apple.developer.usernotifications.time-sensitive",
+          "com.apple.developer.usernotifications.communication",
+          "get-task-allow"
+        ],
+        "privacy": {}
+      },
+      "versions": [
+        {
+          "version": "13.2.1",
+          "date": "2026-12-05T21:19:19Z",
+          "localizedDescription": "Nagram 13.2.1 with iQTele",
+          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/nagram-13.2.1/Nagram_13.2.1_iQTele_1.6.ipa",
+          "size": 136129675,
+          "minOSVersion": "15.0"
+        }
+      ]
+    }
+  ],
+  "news": []
+}
