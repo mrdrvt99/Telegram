@@ -248,6 +248,7 @@ jobs:
       - name: Add Tweaks to Notification Extensions
         env:
           GH_TOKEN: ${{ github.token }}
+          DISPLAY_NAME: ${{ inputs.display_name }}
         run: |
           set -euo pipefail
 
@@ -270,12 +271,20 @@ jobs:
           chmod +x "$bin"
           "$bin" --version || true
 
-          ext_patterns=(
-            'NotificationService*.appex/*'
-            'NotificationContent*.appex/*'
-            'TurritNotificationServiceExtension*.appex/*'
-            'TurritNotificationContentExtension*.appex/*'
-          )
+          case "$DISPLAY_NAME" in
+            Turrit)
+              ext_patterns=(
+                'TurritNotificationServiceExtension*.appex/*'
+                'TurritNotificationContentExtension*.appex/*'
+              )
+              ;;
+            *)
+              ext_patterns=(
+                'NotificationService*.appex/*'
+                'NotificationContent*.appex/*'
+              )
+              ;;
+          esac
 
           while IFS= read -r ipa; do
             case "$ipa" in
@@ -288,7 +297,7 @@ jobs:
             echo "::group::Patching notification extensions in $ipa with $dylib"
             tmp="$RUNNER_TEMP/ext_patch"; rm -rf "$tmp"; mkdir -p "$tmp"
 
-            unzip -q -j "$ipa" "Payload/*.app/Frameworks/$dylib" -d "$tmp"
+            unzip -q -j "$ipa" "Payload/*.app/Frameworks/$dylib" -d "$tmp" || true
             [[ -f "$tmp/$dylib" ]] || { echo "::error::$dylib not found in $ipa"; exit 1; }
 
             "$bin" --input "$ipa" --output "$tmp/patched.ipa" --dylib "$tmp/$dylib" --plugins-only --noconfirm </dev/null
