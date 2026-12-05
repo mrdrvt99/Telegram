@@ -4,13 +4,13 @@ Pre-patched Telegram iOS IPAs with a tweak injected. Each Telegram app gets **on
 
 | Tweak | Version |
 | --- | --- |
-| Lead | 2.0.3 |
+| Lead | 2.0.4 |
 | TGExtra | 1.7.10 |
 | iQTele | 1.6 |
 
 ## Supported Apps
 
-Telegram, Nicegram, Swiftgram, Turrit, Vartagram, Nagram
+Telegram, Nicegram, Swiftgram, Turrit, Vartagram, Nagram and Leadgram
 
 ## Opening the Tweak Menu
 
