@@ -65,13 +65,21 @@ COMMON_ENTITLEMENTS = [
 
 
 def fetch_releases():
-    url = f"https://api.github.com/repos/{OWNER}/{REPO}/releases?per_page=100"
-    req = urllib.request.Request(url)
-    req.add_header("Accept", "application/vnd.github+json")
-    if GITHUB_TOKEN:
-        req.add_header("Authorization", f"Bearer {GITHUB_TOKEN}")
-    with urllib.request.urlopen(req) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    releases = []
+    page = 1
+    while True:
+        url = f"https://api.github.com/repos/{OWNER}/{REPO}/releases?per_page=100&page={page}"
+        req = urllib.request.Request(url)
+        req.add_header("Accept", "application/vnd.github+json")
+        if GITHUB_TOKEN:
+            req.add_header("Authorization", f"Bearer {GITHUB_TOKEN}")
+        with urllib.request.urlopen(req) as resp:
+            batch = json.loads(resp.read().decode("utf-8"))
+        releases.extend(batch)
+        if len(batch) < 100:
+            break
+        page += 1
+    return releases
 
 
 def extract_version(filename: str, tag_name: str, tweak_key: str) -> str:
@@ -177,6 +185,10 @@ def build_client_source(client_key: str, cfg: dict, releases: list[dict]) -> dic
             "versions": unique_versions,
         }
         client_apps.append(app_entry)
+
+    if not client_apps:
+        print(f"No matching releases for {client_key}, keeping existing {client_key}.json")
+        return {}
 
     source_json = {
         "name": cfg["title"],
