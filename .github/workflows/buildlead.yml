@@ -374,7 +374,7 @@ jobs:
           sleep 3
           display_lower="$(printf '%s' "$DISPLAY_NAME" | tr '[:upper:]' '[:lower:]')"
           case "$display_lower" in
-            telegram|swiftgram|turrit)
+            telegram|swiftgram|turrit|nagram)
               python3 scripts/altstore_repos.py --client "$display_lower"
               ;;
             *)
@@ -389,7 +389,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in telegram.json swiftgram.json turrit.json apps.json; do
+          for f in telegram.json swiftgram.json turrit.json nagram.json apps.json; do
             if [[ -f "$f" ]]; then git add "$f"; fi
           done
           if ! git diff --cached --quiet; then
@@ -443,11 +443,12 @@ jobs:
             *swiftgram*) client="swiftgram" ;;
             *turrit*)    client="turrit" ;;
             *telegram*)  client="telegram" ;;
+            *nagram*)    client="nagram" ;;
           esac
           if [[ -n "$client" ]]; then
             python3 scripts/altstore_repos.py --client "$client"
           else
-            echo "No matching Telegram/Swiftgram/Turrit client in release: $context"
+            echo "No matching Telegram/Swiftgram/Turrit/Nagram client in release: $context"
           fi
 
       - name: Commit and Push AltStore JSONs
@@ -456,7 +457,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in telegram.json swiftgram.json turrit.json apps.json; do
+          for f in telegram.json swiftgram.json turrit.json nagram.json apps.json; do
             if [[ -f "$f" ]]; then git add "$f"; fi
           done
           if ! git diff --cached --quiet; then
