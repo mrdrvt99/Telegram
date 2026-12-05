@@ -132,11 +132,11 @@
       "subtitle": "Swiftgram + Lead",
       "localizedDescription": "Swiftgram pre-patched with Lead.",
       "category": "social",
-      "version": "13.2",
-      "versionDate": "2026-12-02T01:59:31Z",
-      "versionDescription": "Swiftgram 13.2 with Lead",
-      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/swiftgram-13.2/Swiftgram_13.2_Lead_2.0.3.ipa",
-      "size": 96707845,
+      "version": "13.5",
+      "versionDate": "2026-12-05T18:48:23Z",
+      "versionDescription": "Swiftgram 13.5 with Lead",
+      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/swiftgram-13.5/Swiftgram_13.5_Lead_2.0.4.ipa",
+      "size": 97887702,
       "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Swiftgram.png",
       "tintColor": "0088CC",
       "screenshotURLs": [],
@@ -144,17 +144,24 @@
         "entitlements": [
           "aps-environment",
           "com.apple.developer.associated-domains",
-          "com.apple.developer.group-session",
-          "com.apple.developer.networking.multicast",
-          "com.apple.developer.networking.wifi-info",
-          "com.apple.developer.siri",
           "com.apple.security.application-groups",
           "keychain-access-groups",
+          "com.apple.developer.siri",
+          "com.apple.developer.usernotifications.time-sensitive",
+          "com.apple.developer.usernotifications.communication",
           "get-task-allow"
         ],
         "privacy": {}
       },
       "versions": [
+        {
+          "version": "13.5",
+          "date": "2026-12-05T18:48:23Z",
+          "localizedDescription": "Swiftgram 13.5 with Lead",
+          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/swiftgram-13.5/Swiftgram_13.5_Lead_2.0.4.ipa",
+          "size": 97887702,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "13.2",
           "date": "2026-12-02T01:59:31Z",
@@ -172,11 +179,11 @@
       "subtitle": "Swiftgram + TGExtra",
       "localizedDescription": "Swiftgram pre-patched with TGExtra.",
       "category": "social",
-      "version": "13.2",
-      "versionDate": "2026-12-02T01:59:32Z",
-      "versionDescription": "Swiftgram 13.2 with TGExtra",
-      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/swiftgram-13.2/Swiftgram_13.2_TGExtra_1.7.10.ipa",
-      "size": 95586688,
+      "version": "13.5",
+      "versionDate": "2026-12-05T18:48:23Z",
+      "versionDescription": "Swiftgram 13.5 with TGExtra",
+      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/swiftgram-13.5/Swiftgram_13.5_TGExtra_1.7.10.ipa",
+      "size": 99101025,
       "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Swiftgram.png",
       "tintColor": "0088CC",
       "screenshotURLs": [],
@@ -184,17 +191,24 @@
         "entitlements": [
           "aps-environment",
           "com.apple.developer.associated-domains",
-          "com.apple.developer.group-session",
-          "com.apple.developer.networking.multicast",
-          "com.apple.developer.networking.wifi-info",
-          "com.apple.developer.siri",
           "com.apple.security.application-groups",
           "keychain-access-groups",
+          "com.apple.developer.siri",
+          "com.apple.developer.usernotifications.time-sensitive",
+          "com.apple.developer.usernotifications.communication",
           "get-task-allow"
         ],
         "privacy": {}
       },
       "versions": [
+        {
+          "version": "13.5",
+          "date": "2026-12-05T18:48:23Z",
+          "localizedDescription": "Swiftgram 13.5 with TGExtra",
+          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/swiftgram-13.5/Swiftgram_13.5_TGExtra_1.7.10.ipa",
+          "size": 99101025,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "13.2",
           "date": "2026-12-02T01:59:32Z",
@@ -212,11 +226,11 @@
       "subtitle": "Swiftgram + iQTele",
       "localizedDescription": "Swiftgram pre-patched with iQTele.",
       "category": "social",
-      "version": "13.2",
-      "versionDate": "2026-12-02T01:59:31Z",
-      "versionDescription": "Swiftgram 13.2 with iQTele",
-      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/swiftgram-13.2/Swiftgram_13.2_iQTele_1.6.ipa",
-      "size": 96392320,
+      "version": "13.5",
+      "versionDate": "2026-12-05T18:48:24Z",
+      "versionDescription": "Swiftgram 13.5 with iQTele",
+      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/swiftgram-13.5/Swiftgram_13.5_iQTele_1.6.ipa",
+      "size": 99906652,
       "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Swiftgram.png",
       "tintColor": "0088CC",
       "screenshotURLs": [],
@@ -224,17 +238,24 @@
         "entitlements": [
           "aps-environment",
           "com.apple.developer.associated-domains",
-          "com.apple.developer.group-session",
-          "com.apple.developer.networking.multicast",
-          "com.apple.developer.networking.wifi-info",
-          "com.apple.developer.siri",
           "com.apple.security.application-groups",
           "keychain-access-groups",
+          "com.apple.developer.siri",
+          "com.apple.developer.usernotifications.time-sensitive",
+          "com.apple.developer.usernotifications.communication",
           "get-task-allow"
         ],
         "privacy": {}
       },
       "versions": [
+        {
+          "version": "13.5",
+          "date": "2026-12-05T18:48:24Z",
+          "localizedDescription": "Swiftgram 13.5 with iQTele",
+          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/swiftgram-13.5/Swiftgram_13.5_iQTele_1.6.ipa",
+          "size": 99906652,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "13.2",
           "date": "2026-12-02T01:59:31Z",
