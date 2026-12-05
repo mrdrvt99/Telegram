@@ -1,0 +1,130 @@
+{
+  "name": "Turrit Tweaks",
+  "identifier": "com.mrdrvt99.turrit",
+  "apiVersion": "v2",
+  "subtitle": "Automated Turrit IPA builds",
+  "description": "AltStore/Feather/SideStore/LiveContainer source for Turrit (Lead, TGExtra, iQTele).",
+  "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Turrit.png",
+  "website": "https://github.com/mrdrvt99/Telegram",
+  "sourceURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/turrit.json",
+  "apps": [
+    {
+      "name": "Turrit (Lead)",
+      "bundleIdentifier": "com.seastar.turrit.lead",
+      "developerName": "Lead",
+      "subtitle": "Turrit + Lead",
+      "localizedDescription": "Turrit pre-patched with Lead.",
+      "category": "social",
+      "version": "1.6.2",
+      "versionDate": "2026-12-05T17:33:23Z",
+      "versionDescription": "Turrit 1.6.2 with Lead",
+      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/turrit-1.6.2/Turrit_1.6.2_Lead_2.0.4.ipa",
+      "size": 109008988,
+      "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Turrit.png",
+      "tintColor": "1E90FF",
+      "screenshotURLs": [],
+      "appPermissions": {
+        "entitlements": [
+          "aps-environment",
+          "com.apple.developer.associated-domains",
+          "com.apple.security.application-groups",
+          "keychain-access-groups",
+          "com.apple.developer.siri",
+          "com.apple.developer.usernotifications.time-sensitive",
+          "com.apple.developer.usernotifications.communication",
+          "get-task-allow"
+        ],
+        "privacy": {}
+      },
+      "versions": [
+        {
+          "version": "1.6.2",
+          "date": "2026-12-05T17:33:23Z",
+          "localizedDescription": "Turrit 1.6.2 with Lead",
+          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/turrit-1.6.2/Turrit_1.6.2_Lead_2.0.4.ipa",
+          "size": 109008988,
+          "minOSVersion": "15.0"
+        }
+      ]
+    },
+    {
+      "name": "Turrit (TGExtra)",
+      "bundleIdentifier": "com.seastar.turrit.tgextra",
+      "developerName": "TGExtra",
+      "subtitle": "Turrit + TGExtra",
+      "localizedDescription": "Turrit pre-patched with TGExtra.",
+      "category": "social",
+      "version": "1.6.2",
+      "versionDate": "2026-12-05T17:33:25Z",
+      "versionDescription": "Turrit 1.6.2 with TGExtra",
+      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/turrit-1.6.2/Turrit_1.6.2_TGExtra_1.7.10.ipa",
+      "size": 107719956,
+      "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Turrit.png",
+      "tintColor": "1E90FF",
+      "screenshotURLs": [],
+      "appPermissions": {
+        "entitlements": [
+          "aps-environment",
+          "com.apple.developer.associated-domains",
+          "com.apple.security.application-groups",
+          "keychain-access-groups",
+          "com.apple.developer.siri",
+          "com.apple.developer.usernotifications.time-sensitive",
+          "com.apple.developer.usernotifications.communication",
+          "get-task-allow"
+        ],
+        "privacy": {}
+      },
+      "versions": [
+        {
+          "version": "1.6.2",
+          "date": "2026-12-05T17:33:25Z",
+          "localizedDescription": "Turrit 1.6.2 with TGExtra",
+          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/turrit-1.6.2/Turrit_1.6.2_TGExtra_1.7.10.ipa",
+          "size": 107719956,
+          "minOSVersion": "15.0"
+        }
+      ]
+    },
+    {
+      "name": "Turrit (iQTele)",
+      "bundleIdentifier": "com.seastar.turrit.iqtele",
+      "developerName": "iQTele",
+      "subtitle": "Turrit + iQTele",
+      "localizedDescription": "Turrit pre-patched with iQTele.",
+      "category": "social",
+      "version": "1.6.2",
+      "versionDate": "2026-12-05T17:33:25Z",
+      "versionDescription": "Turrit 1.6.2 with iQTele",
+      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/turrit-1.6.2/Turrit_1.6.2_iQTele_1.6.ipa",
+      "size": 108525553,
+      "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Turrit.png",
+      "tintColor": "1E90FF",
+      "screenshotURLs": [],
+      "appPermissions": {
+        "entitlements": [
+          "aps-environment",
+          "com.apple.developer.associated-domains",
+          "com.apple.security.application-groups",
+          "keychain-access-groups",
+          "com.apple.developer.siri",
+          "com.apple.developer.usernotifications.time-sensitive",
+          "com.apple.developer.usernotifications.communication",
+          "get-task-allow"
+        ],
+        "privacy": {}
+      },
+      "versions": [
+        {
+          "version": "1.6.2",
+          "date": "2026-12-05T17:33:25Z",
+          "localizedDescription": "Turrit 1.6.2 with iQTele",
+          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/turrit-1.6.2/Turrit_1.6.2_iQTele_1.6.ipa",
+          "size": 108525553,
+          "minOSVersion": "15.0"
+        }
+      ]
+    }
+  ],
+  "news": []
+}

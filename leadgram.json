@@ -1,0 +1,41 @@
+{
+  "name": "Leadgram",
+  "identifier": "lol.leadproject.leadgram",
+  "apiVersion": "v2",
+  "subtitle": "Официальный источник Leadgram",
+  "description": "Добавь этот источник в AltStore / SideStore / ESign — обновления будут приходить сами.",
+  "iconURL": "https://admin.leadproject.lol/leadgram-icon.png",
+  "website": "https://t.me/Leadgram_ebot",
+  "sourceURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/leadgram.json",
+  "apps": [
+    {
+      "name": "Leadgram",
+      "bundleIdentifier": "org.welt.Leedgram",
+      "developerName": "Leadgram Team",
+      "subtitle": "Telegram с суперспособностями",
+      "localizedDescription": "Leadgram — прокачанный Telegram: удалённые сообщения, ghost-режим, liquid glass, визуальные подарки и многое другое.",
+      "category": "social",
+      "version": "13.2.154",
+      "versionDate": "2026-11-23T05:19:31Z",
+      "versionDescription": "A fix for the black screen on launch\nBlack screen: if Leadgram wouldn't open after updating to 153, get this version from the bot and install it over the old one without deleting it",
+      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/leadgram-13.2.154/Leadgram_13.2.154.ipa",
+      "size": 79888165,
+      "iconURL": "https://admin.leadproject.lol/leadgram-icon.png",
+      "tintColor": "#0A84FF",
+      "screenshotURLs": [],
+      "versions": [
+        {
+          "version": "13.2.154",
+          "buildVersion": "154",
+          "date": "2026-11-23T05:19:31Z",
+          "localizedDescription": "A fix for the black screen on launch\nBlack screen: if Leadgram wouldn't open after updating to 153, get this version from the bot and install it over the old one without deleting it",
+          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/leadgram-13.2.154/Leadgram_13.2.154.ipa",
+          "size": 79888165,
+          "sha256": "2e661b1aebcbdf3648d089ba06b4ca6b71ba00c27926c718b9b8a4b7740644f2",
+          "minOSVersion": "15.0"
+        }
+      ]
+    }
+  ],
+  "news": []
+}
