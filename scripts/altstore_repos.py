@@ -9,7 +9,6 @@ OWNER = "mrdrvt99"
 REPO = "Telegram"
 RAW_BASE = f"https://raw.githubusercontent.com/{OWNER}/{REPO}/main"
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
-
 CLIENTS = {
     "telegram": {
         "title": "Telegram Tweaks",
@@ -44,14 +43,23 @@ CLIENTS = {
         "keywords": ["turrit"],
         "exclude": [],
     },
+    "nagram": {
+        "title": "Nagram Tweaks",
+        "identifier": "com.mrdrvt99.nagram",
+        "bundle_id": "xyz.nextalone.nagram",
+        "subtitle": "Automated Nagram IPA builds",
+        "description": "AltStore/Feather/SideStore/LiveContainer source for Nagram (Lead, TGExtra, iQTele).",
+        "icon": f"{RAW_BASE}/assets/Nagram.png",
+        "tint": "24A1DE",
+        "keywords": ["nagram"],
+        "exclude": [],
+    },
 }
-
 TWEAKS = [
     {"key": "lead", "label": "Lead", "dev": "Lead", "bundle_suffix": "lead"},
     {"key": "tgextra", "label": "TGExtra", "dev": "TGExtra", "bundle_suffix": "tgextra"},
     {"key": "iqtele", "label": "iQTele", "dev": "iQTele", "bundle_suffix": "iqtele"},
 ]
-
 COMMON_ENTITLEMENTS = [
     "aps-environment",
     "com.apple.developer.associated-domains",
@@ -62,7 +70,6 @@ COMMON_ENTITLEMENTS = [
     "com.apple.developer.usernotifications.communication",
     "get-task-allow",
 ]
-
 
 def fetch_releases():
     releases = []
@@ -81,7 +88,6 @@ def fetch_releases():
         page += 1
     return releases
 
-
 def extract_version(filename: str, tag_name: str, tweak_key: str) -> str:
     stem = Path(filename).stem
     pattern = rf"^[A-Za-z0-9._-]+?_(\d+\.\d+(?:\.\d+)*)_{re.escape(tweak_key)}_"
@@ -94,7 +100,6 @@ def extract_version(filename: str, tag_name: str, tweak_key: str) -> str:
     m_any = re.search(r"(\d+\.\d+(?:\.\d+)*)", stem)
     return m_any.group(1) if m_any else "1.0.0"
 
-
 def matches_client(text: str, cfg: dict) -> bool:
     low = text.lower()
     if any(ex in low for ex in cfg["exclude"]):
@@ -104,7 +109,6 @@ def matches_client(text: str, cfg: dict) -> bool:
 
 def tweak_bundle_id(base_bundle_id: str, suffix: str) -> str:
     return f"{base_bundle_id}.{suffix}"
-
 
 def resolve_target_clients(cli_client: str | None) -> list[str]:
     if cli_client:
@@ -120,7 +124,6 @@ def resolve_target_clients(cli_client: str | None) -> list[str]:
 
 def build_client_source(client_key: str, cfg: dict, releases: list[dict]) -> dict:
     client_apps = []
-
     for tweak in TWEAKS:
         versions = []
         for rel in releases:
@@ -133,13 +136,11 @@ def build_client_source(client_key: str, cfg: dict, releases: list[dict]) -> dic
                 asset_name = asset.get("name", "")
                 if not asset_name.lower().endswith(".ipa"):
                     continue
-
                 combined_context = f"{tag} {rel_name} {asset_name}"
                 if not matches_client(combined_context, cfg):
                     continue
                 if tweak["key"] not in asset_name.lower():
                     continue
-
                 ver = extract_version(asset_name, tag, tweak["key"])
                 date_str = asset.get("updated_at") or rel.get("published_at")
                 versions.append({
@@ -150,7 +151,6 @@ def build_client_source(client_key: str, cfg: dict, releases: list[dict]) -> dic
                     "size": asset["size"],
                     "minOSVersion": "15.0",
                 })
-
         seen = set()
         unique_versions = []
         for v in sorted(versions, key=lambda x: x["date"], reverse=True):
@@ -160,7 +160,6 @@ def build_client_source(client_key: str, cfg: dict, releases: list[dict]) -> dic
 
         if not unique_versions:
             continue
-
         latest = unique_versions[0]
         client_label = cfg["title"].replace(" Tweaks", "")
         app_entry = {
@@ -185,11 +184,9 @@ def build_client_source(client_key: str, cfg: dict, releases: list[dict]) -> dic
             "versions": unique_versions,
         }
         client_apps.append(app_entry)
-
     if not client_apps:
         print(f"No matching releases for {client_key}, keeping existing {client_key}.json")
         return {}
-
     source_json = {
         "name": cfg["title"],
         "identifier": cfg["identifier"],
@@ -205,7 +202,6 @@ def build_client_source(client_key: str, cfg: dict, releases: list[dict]) -> dic
     Path(f"{client_key}.json").write_text(json.dumps(source_json, indent=2) + "\n", encoding="utf-8")
     return source_json
 
-
 def rebuild_combined_apps():
     all_apps = []
     for client_key in CLIENTS:
@@ -213,13 +209,12 @@ def rebuild_combined_apps():
         if p.exists():
             data = json.loads(p.read_text(encoding="utf-8"))
             all_apps.extend(data.get("apps", []))
-
     combined_json = {
         "name": "Telegram Tweaks AIO",
         "identifier": "com.mrdrvt99.telegram.aio",
         "apiVersion": "v2",
-        "subtitle": "All Telegram, Swiftgram & Turrit Tweaks",
-        "description": "Combined AltStore/ESign/Feather/SideStore source for Telegram, Swiftgram, and Turrit (Lead, TGExtra, iQTele).",
+        "subtitle": "All Telegram, Swiftgram, Turrit & Nagram Tweaks",
+        "description": "Combined AltStore/ESign/Feather/SideStore source for Telegram, Swiftgram, Turrit, and Nagram (Lead, TGExtra, iQTele).",
         "iconURL": f"{RAW_BASE}/assets/Telegram.png",
         "website": f"https://github.com/{OWNER}/{REPO}",
         "sourceURL": f"{RAW_BASE}/apps.json",
@@ -227,7 +222,6 @@ def rebuild_combined_apps():
         "news": [],
     }
     Path("apps.json").write_text(json.dumps(combined_json, indent=2) + "\n", encoding="utf-8")
-
 
 def main():
     parser = argparse.ArgumentParser()
