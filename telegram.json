@@ -16,10 +16,10 @@
       "localizedDescription": "Telegram pre-patched with Lead.",
       "category": "social",
       "version": "13.5",
-      "versionDate": "2026-12-02T01:57:29Z",
+      "versionDate": "2026-12-05T17:25:17Z",
       "versionDescription": "Telegram 13.5 with Lead",
-      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/telegram-13.5/Telegram_13.5_Lead_2.0.3.ipa",
-      "size": 94946740,
+      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/telegram-13.5/Telegram_13.5_Lead_2.0.4.ipa",
+      "size": 95114608,
       "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Telegram.png",
       "tintColor": "24A1DE",
       "screenshotURLs": [],
@@ -27,23 +27,22 @@
         "entitlements": [
           "aps-environment",
           "com.apple.developer.associated-domains",
-          "com.apple.developer.group-session",
-          "com.apple.developer.networking.multicast",
-          "com.apple.developer.networking.wifi-info",
-          "com.apple.developer.siri",
           "com.apple.security.application-groups",
           "keychain-access-groups",
-		  "get-task-allow"
+          "com.apple.developer.siri",
+          "com.apple.developer.usernotifications.time-sensitive",
+          "com.apple.developer.usernotifications.communication",
+          "get-task-allow"
         ],
         "privacy": {}
       },
       "versions": [
         {
           "version": "13.5",
-          "date": "2026-12-02T01:57:29Z",
+          "date": "2026-12-05T17:25:17Z",
           "localizedDescription": "Telegram 13.5 with Lead",
-          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/telegram-13.5/Telegram_13.5_Lead_2.0.3.ipa",
-          "size": 94946740,
+          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/telegram-13.5/Telegram_13.5_Lead_2.0.4.ipa",
+          "size": 95114608,
           "minOSVersion": "15.0"
         }
       ]
@@ -56,7 +55,7 @@
       "localizedDescription": "Telegram pre-patched with TGExtra.",
       "category": "social",
       "version": "13.5",
-      "versionDate": "2026-12-02T01:57:29Z",
+      "versionDate": "2026-12-05T17:25:17Z",
       "versionDescription": "Telegram 13.5 with TGExtra",
       "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/telegram-13.5/Telegram_13.5_TGExtra_1.7.10.ipa",
       "size": 93825584,
@@ -67,20 +66,19 @@
         "entitlements": [
           "aps-environment",
           "com.apple.developer.associated-domains",
-          "com.apple.developer.group-session",
-          "com.apple.developer.networking.multicast",
-          "com.apple.developer.networking.wifi-info",
-          "com.apple.developer.siri",
           "com.apple.security.application-groups",
           "keychain-access-groups",
-		  "get-task-allow"
+          "com.apple.developer.siri",
+          "com.apple.developer.usernotifications.time-sensitive",
+          "com.apple.developer.usernotifications.communication",
+          "get-task-allow"
         ],
         "privacy": {}
       },
       "versions": [
         {
           "version": "13.5",
-          "date": "2026-12-02T01:57:29Z",
+          "date": "2026-12-05T17:25:17Z",
           "localizedDescription": "Telegram 13.5 with TGExtra",
           "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/telegram-13.5/Telegram_13.5_TGExtra_1.7.10.ipa",
           "size": 93825584,
@@ -96,7 +94,7 @@
       "localizedDescription": "Telegram pre-patched with iQTele.",
       "category": "social",
       "version": "13.5",
-      "versionDate": "2026-12-02T01:57:29Z",
+      "versionDate": "2026-12-05T17:25:16Z",
       "versionDescription": "Telegram 13.5 with iQTele",
       "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/telegram-13.5/Telegram_13.5_iQTele_1.6.ipa",
       "size": 94631204,
@@ -107,20 +105,19 @@
         "entitlements": [
           "aps-environment",
           "com.apple.developer.associated-domains",
-          "com.apple.developer.group-session",
-          "com.apple.developer.networking.multicast",
-          "com.apple.developer.networking.wifi-info",
-          "com.apple.developer.siri",
           "com.apple.security.application-groups",
           "keychain-access-groups",
-		  "get-task-allow"
+          "com.apple.developer.siri",
+          "com.apple.developer.usernotifications.time-sensitive",
+          "com.apple.developer.usernotifications.communication",
+          "get-task-allow"
         ],
         "privacy": {}
       },
       "versions": [
         {
           "version": "13.5",
-          "date": "2026-12-02T01:57:29Z",
+          "date": "2026-12-05T17:25:16Z",
           "localizedDescription": "Telegram 13.5 with iQTele",
           "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/telegram-13.5/Telegram_13.5_iQTele_1.6.ipa",
           "size": 94631204,
