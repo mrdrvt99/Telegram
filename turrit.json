@@ -15,11 +15,11 @@
       "subtitle": "Turrit + Lead",
       "localizedDescription": "Turrit pre-patched with Lead.",
       "category": "social",
-      "version": "1.6.2",
-      "versionDate": "2026-12-05T17:33:23Z",
-      "versionDescription": "Turrit 1.6.2 with Lead",
+      "version": "1.6.2-Lead2.0.4",
+      "versionDate": "2026-12-08T17:12:40Z",
+      "versionDescription": "Turrit 1.6.2 with Lead 2.0.4",
       "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/turrit-1.6.2/Turrit_1.6.2_Lead_2.0.4.ipa",
-      "size": 109008988,
+      "size": 109008986,
       "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Turrit.png",
       "tintColor": "1E90FF",
       "screenshotURLs": [],
@@ -38,11 +38,11 @@
       },
       "versions": [
         {
-          "version": "1.6.2",
-          "date": "2026-12-05T17:33:23Z",
-          "localizedDescription": "Turrit 1.6.2 with Lead",
+          "version": "1.6.2-Lead2.0.4",
+          "date": "2026-12-08T17:12:40Z",
+          "localizedDescription": "Turrit 1.6.2 with Lead 2.0.4",
           "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/turrit-1.6.2/Turrit_1.6.2_Lead_2.0.4.ipa",
-          "size": 109008988,
+          "size": 109008986,
           "minOSVersion": "15.0"
         }
       ]
@@ -54,9 +54,9 @@
       "subtitle": "Turrit + TGExtra",
       "localizedDescription": "Turrit pre-patched with TGExtra.",
       "category": "social",
-      "version": "1.6.2",
-      "versionDate": "2026-12-05T17:33:25Z",
-      "versionDescription": "Turrit 1.6.2 with TGExtra",
+      "version": "1.6.2-TGExtra1.7.10",
+      "versionDate": "2026-12-08T17:12:40Z",
+      "versionDescription": "Turrit 1.6.2 with TGExtra 1.7.10",
       "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/turrit-1.6.2/Turrit_1.6.2_TGExtra_1.7.10.ipa",
       "size": 107719956,
       "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Turrit.png",
@@ -77,9 +77,9 @@
       },
       "versions": [
         {
-          "version": "1.6.2",
-          "date": "2026-12-05T17:33:25Z",
-          "localizedDescription": "Turrit 1.6.2 with TGExtra",
+          "version": "1.6.2-TGExtra1.7.10",
+          "date": "2026-12-08T17:12:40Z",
+          "localizedDescription": "Turrit 1.6.2 with TGExtra 1.7.10",
           "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/turrit-1.6.2/Turrit_1.6.2_TGExtra_1.7.10.ipa",
           "size": 107719956,
           "minOSVersion": "15.0"
@@ -93,11 +93,11 @@
       "subtitle": "Turrit + iQTele",
       "localizedDescription": "Turrit pre-patched with iQTele.",
       "category": "social",
-      "version": "1.6.2",
-      "versionDate": "2026-12-05T17:33:25Z",
-      "versionDescription": "Turrit 1.6.2 with iQTele",
+      "version": "1.6.2-iQTele1.6",
+      "versionDate": "2026-12-08T17:12:38Z",
+      "versionDescription": "Turrit 1.6.2 with iQTele 1.6",
       "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/turrit-1.6.2/Turrit_1.6.2_iQTele_1.6.ipa",
-      "size": 108525553,
+      "size": 108525550,
       "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Turrit.png",
       "tintColor": "1E90FF",
       "screenshotURLs": [],
@@ -116,11 +116,11 @@
       },
       "versions": [
         {
-          "version": "1.6.2",
-          "date": "2026-12-05T17:33:25Z",
-          "localizedDescription": "Turrit 1.6.2 with iQTele",
+          "version": "1.6.2-iQTele1.6",
+          "date": "2026-12-08T17:12:38Z",
+          "localizedDescription": "Turrit 1.6.2 with iQTele 1.6",
           "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/turrit-1.6.2/Turrit_1.6.2_iQTele_1.6.ipa",
-          "size": 108525553,
+          "size": 108525550,
           "minOSVersion": "15.0"
         }
       ]
