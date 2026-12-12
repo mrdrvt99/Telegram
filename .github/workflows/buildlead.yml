@@ -361,45 +361,10 @@ jobs:
           gh release create "$tag" \
             --repo "$GITHUB_REPOSITORY" \
             --title "${DISPLAY_NAME} ${APP_VERSION}" \
-            --generate-notes \
+            --draft \
             "${files[@]}"
 
           echo "RELEASE_TAG=$tag" >> "$GITHUB_ENV"
-
-      - name: Update AltStore Source JSONs
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          DISPLAY_NAME: ${{ inputs.display_name }}
-        run: |
-          sleep 3
-          display_lower="$(printf '%s' "$DISPLAY_NAME" | tr '[:upper:]' '[:lower:]')"
-          case "$display_lower" in
-            telegram|swiftgram|turrit|nagram)
-              python3 scripts/altstore_repos.py --client "$display_lower"
-              ;;
-            *)
-              echo "Skipping AltStore JSON update for ${DISPLAY_NAME}"
-              ;;
-          esac
-
-      - name: Commit and Push AltStore JSONs
-        env:
-          GH_TOKEN: ${{ github.token }}
-          DISPLAY_NAME: ${{ inputs.display_name }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in telegram.json swiftgram.json turrit.json nagram.json apps.json; do
-            if [[ -f "$f" ]]; then git add "$f"; fi
-          done
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(altstore): update ${DISPLAY_NAME} JSON"
-            git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          else
-            echo "No changes to AltStore JSON files."
-          fi
 
       - name: Job Summary
         run: |
@@ -416,55 +381,3 @@ jobs:
             echo
             echo "View it here: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases"
           } >> "$GITHUB_STEP_SUMMARY"
-
-  altstore-release:
-    name: Update AltStore (release event)
-    if: github.event_name == 'release'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v7
-        with:
-          ref: main
-
-      - name: Update AltStore Source JSONs
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
-          RELEASE_NAME: ${{ github.event.release.name }}
-        run: |
-          sleep 3
-          context="$(printf '%s %s' "$RELEASE_TAG" "$RELEASE_NAME" | tr '[:upper:]' '[:lower:]')"
-          client=""
-          case "$context" in
-            *swiftgram*) client="swiftgram" ;;
-            *turrit*)    client="turrit" ;;
-            *telegram*)  client="telegram" ;;
-            *nagram*)    client="nagram" ;;
-          esac
-          if [[ -n "$client" ]]; then
-            python3 scripts/altstore_repos.py --client "$client"
-          else
-            echo "No matching Telegram/Swiftgram/Turrit/Nagram client in release: $context"
-          fi
-
-      - name: Commit and Push AltStore JSONs
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in telegram.json swiftgram.json turrit.json nagram.json apps.json; do
-            if [[ -f "$f" ]]; then git add "$f"; fi
-          done
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(altstore): update source JSON"
-            git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          else
-            echo "No changes to AltStore JSON files."
-          fi
