@@ -133,10 +133,10 @@
       "localizedDescription": "Swiftgram pre-patched with Lead.",
       "category": "social",
       "version": "13.5-Lead2.0.4",
-      "versionDate": "2026-12-08T16:38:47Z",
+      "versionDate": "2026-12-12T06:42:26Z",
       "versionDescription": "Swiftgram 13.5 with Lead 2.0.4",
       "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/swiftgram-13.5/Swiftgram_13.5_Lead_2.0.4.ipa",
-      "size": 96769035,
+      "size": 104947310,
       "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Swiftgram.png",
       "tintColor": "0088CC",
       "screenshotURLs": [],
@@ -156,10 +156,10 @@
       "versions": [
         {
           "version": "13.5-Lead2.0.4",
-          "date": "2026-12-08T16:38:47Z",
+          "date": "2026-12-12T06:42:26Z",
           "localizedDescription": "Swiftgram 13.5 with Lead 2.0.4",
           "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/swiftgram-13.5/Swiftgram_13.5_Lead_2.0.4.ipa",
-          "size": 96769035,
+          "size": 104947310,
           "minOSVersion": "15.0"
         }
       ]
@@ -172,10 +172,10 @@
       "localizedDescription": "Swiftgram pre-patched with TGExtra.",
       "category": "social",
       "version": "13.5-TGExtra1.7.10",
-      "versionDate": "2026-12-08T16:38:46Z",
+      "versionDate": "2026-12-12T06:42:25Z",
       "versionDescription": "Swiftgram 13.5 with TGExtra 1.7.10",
       "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/swiftgram-13.5/Swiftgram_13.5_TGExtra_1.7.10.ipa",
-      "size": 95480014,
+      "size": 103658285,
       "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Swiftgram.png",
       "tintColor": "0088CC",
       "screenshotURLs": [],
@@ -195,10 +195,10 @@
       "versions": [
         {
           "version": "13.5-TGExtra1.7.10",
-          "date": "2026-12-08T16:38:46Z",
+          "date": "2026-12-12T06:42:25Z",
           "localizedDescription": "Swiftgram 13.5 with TGExtra 1.7.10",
           "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/swiftgram-13.5/Swiftgram_13.5_TGExtra_1.7.10.ipa",
-          "size": 95480014,
+          "size": 103658285,
           "minOSVersion": "15.0"
         }
       ]
@@ -211,10 +211,10 @@
       "localizedDescription": "Swiftgram pre-patched with iQTele.",
       "category": "social",
       "version": "13.5-iQTele1.6",
-      "versionDate": "2026-12-08T16:38:46Z",
+      "versionDate": "2026-12-12T06:42:25Z",
       "versionDescription": "Swiftgram 13.5 with iQTele 1.6",
       "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/swiftgram-13.5/Swiftgram_13.5_iQTele_1.6.ipa",
-      "size": 96285641,
+      "size": 104463921,
       "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Swiftgram.png",
       "tintColor": "0088CC",
       "screenshotURLs": [],
@@ -234,10 +234,10 @@
       "versions": [
         {
           "version": "13.5-iQTele1.6",
-          "date": "2026-12-08T16:38:46Z",
+          "date": "2026-12-12T06:42:25Z",
           "localizedDescription": "Swiftgram 13.5 with iQTele 1.6",
           "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/swiftgram-13.5/Swiftgram_13.5_iQTele_1.6.ipa",
-          "size": 96285641,
+          "size": 104463921,
           "minOSVersion": "15.0"
         }
       ]
