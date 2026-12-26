@@ -15,11 +15,11 @@
       "subtitle": "Nagram + Lead",
       "localizedDescription": "Nagram pre-patched with Lead.",
       "category": "social",
-      "version": "13.2.1-Lead2.0.4",
-      "versionDate": "2026-12-08T16:43:15Z",
-      "versionDescription": "Nagram 13.2.1 with Lead 2.0.4",
-      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/nagram-13.2.1/Nagram_13.2.1_Lead_2.0.4.ipa",
-      "size": 136613080,
+      "version": "13.5-Lead2.0.4",
+      "versionDate": "2026-12-26T11:41:06Z",
+      "versionDescription": "Nagram 13.5 with Lead 2.0.4",
+      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/nagram-13.5/Nagram_13.5_Lead_2.0.4.ipa",
+      "size": 145081880,
       "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Nagram.png",
       "tintColor": "24A1DE",
       "screenshotURLs": [],
@@ -37,6 +37,14 @@
         "privacy": {}
       },
       "versions": [
+        {
+          "version": "13.5-Lead2.0.4",
+          "date": "2026-12-26T11:41:06Z",
+          "localizedDescription": "Nagram 13.5 with Lead 2.0.4",
+          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/nagram-13.5/Nagram_13.5_Lead_2.0.4.ipa",
+          "size": 145081880,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "13.2.1-Lead2.0.4",
           "date": "2026-12-08T16:43:15Z",
@@ -54,11 +62,11 @@
       "subtitle": "Nagram + TGExtra",
       "localizedDescription": "Nagram pre-patched with TGExtra.",
       "category": "social",
-      "version": "13.2.1-TGExtra1.7.10",
-      "versionDate": "2026-12-08T16:43:16Z",
-      "versionDescription": "Nagram 13.2.1 with TGExtra 1.7.10",
-      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/nagram-13.2.1/Nagram_13.2.1_TGExtra_1.7.10.ipa",
-      "size": 135324051,
+      "version": "13.5-TGExtra1.7.10",
+      "versionDate": "2026-12-26T11:41:07Z",
+      "versionDescription": "Nagram 13.5 with TGExtra 1.7.10",
+      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/nagram-13.5/Nagram_13.5_TGExtra_1.7.10.ipa",
+      "size": 143792841,
       "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Nagram.png",
       "tintColor": "24A1DE",
       "screenshotURLs": [],
@@ -77,6 +85,14 @@
       },
       "versions": [
         {
+          "version": "13.5-TGExtra1.7.10",
+          "date": "2026-12-26T11:41:07Z",
+          "localizedDescription": "Nagram 13.5 with TGExtra 1.7.10",
+          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/nagram-13.5/Nagram_13.5_TGExtra_1.7.10.ipa",
+          "size": 143792841,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "13.2.1-TGExtra1.7.10",
           "date": "2026-12-08T16:43:16Z",
           "localizedDescription": "Nagram 13.2.1 with TGExtra 1.7.10",
@@ -93,11 +109,11 @@
       "subtitle": "Nagram + iQTele",
       "localizedDescription": "Nagram pre-patched with iQTele.",
       "category": "social",
-      "version": "13.2.1-iQTele1.6",
-      "versionDate": "2026-12-08T16:43:16Z",
-      "versionDescription": "Nagram 13.2.1 with iQTele 1.6",
-      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/nagram-13.2.1/Nagram_13.2.1_iQTele_1.6.ipa",
-      "size": 136129674,
+      "version": "13.5-iQTele1.7",
+      "versionDate": "2026-12-26T11:41:19Z",
+      "versionDescription": "Nagram 13.5 with iQTele 1.7",
+      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/nagram-13.5/Nagram_13.5_iQTele_1.7.ipa",
+      "size": 144848224,
       "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Nagram.png",
       "tintColor": "24A1DE",
       "screenshotURLs": [],
@@ -115,6 +131,14 @@
         "privacy": {}
       },
       "versions": [
+        {
+          "version": "13.5-iQTele1.7",
+          "date": "2026-12-26T11:41:19Z",
+          "localizedDescription": "Nagram 13.5 with iQTele 1.7",
+          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/nagram-13.5/Nagram_13.5_iQTele_1.7.ipa",
+          "size": 144848224,
+          "minOSVersion": "15.0"
+        },
         {
           "version": "13.2.1-iQTele1.6",
           "date": "2026-12-08T16:43:16Z",
