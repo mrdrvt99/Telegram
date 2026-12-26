@@ -109,11 +109,11 @@
       "subtitle": "Telegram + iQTele",
       "localizedDescription": "Telegram pre-patched with iQTele.",
       "category": "social",
-      "version": "13.5.1-iQTele1.6",
-      "versionDate": "2026-12-15T11:45:31Z",
-      "versionDescription": "Telegram 13.5.1 with iQTele 1.6",
-      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/telegram-13.5.1/Telegram_13.5.1_iQTele_1.6.ipa",
-      "size": 95113314,
+      "version": "13.5.1-iQTele1.7",
+      "versionDate": "2026-12-26T11:56:40Z",
+      "versionDescription": "Telegram 13.5.1 with iQTele 1.7",
+      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/telegram-13.5.1/Telegram_13.5.1_iQTele_1.7.ipa",
+      "size": 95363072,
       "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Telegram.png",
       "tintColor": "24A1DE",
       "screenshotURLs": [],
@@ -132,11 +132,11 @@
       },
       "versions": [
         {
-          "version": "13.5.1-iQTele1.6",
-          "date": "2026-12-15T11:45:31Z",
-          "localizedDescription": "Telegram 13.5.1 with iQTele 1.6",
-          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/telegram-13.5.1/Telegram_13.5.1_iQTele_1.6.ipa",
-          "size": 95113314,
+          "version": "13.5.1-iQTele1.7",
+          "date": "2026-12-26T11:56:40Z",
+          "localizedDescription": "Telegram 13.5.1 with iQTele 1.7",
+          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/telegram-13.5.1/Telegram_13.5.1_iQTele_1.7.ipa",
+          "size": 95363072,
           "minOSVersion": "15.0"
         },
         {
