@@ -20,15 +20,21 @@ on:
           - Turrit
           - Vartagram
           - Nagram
-      tweak:
-        description: "Tweak to build"
-        default: "Lead"
-        required: true
-        type: choice
-        options:
-          - Lead
-          - TGExtra
-          - iQTele
+      lead:
+        description: "Lead"
+        default: true
+        required: false
+        type: boolean
+      tgextra:
+        description: "TGExtra"
+        default: false
+        required: false
+        type: boolean
+      iqtele:
+        description: "iQTele"
+        default: false
+        required: false
+        type: boolean
   release:
     types: [published]
 
@@ -37,12 +43,12 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     name: Build IPA
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && (inputs.lead || inputs.tgextra || inputs.iqtele)
     runs-on: xcode-27
     timeout-minutes: 60
     permissions:
@@ -52,10 +58,8 @@ jobs:
       ZXPI_MIN_IOS: '14.0'
 
     steps:
-      - name: Hide Sensitive Inputs
-        uses: levibostian/action-hide-sensitive-inputs@v1
-        with:
-          exclude_inputs: display_name
+      - name: Hide IPA URL
+        run: echo "::add-mask::$(jq -r '.inputs.ipa_url' "$GITHUB_EVENT_PATH")"
 
       - name: Checkout Repository
         uses: actions/checkout@v7
@@ -74,14 +78,10 @@ jobs:
             "Turrit")     BUNDLE_ID="com.seastar.turrit" ;;
             "Vartagram")  BUNDLE_ID="org.cpartisans.vartagram" ;;
             "Nagram")     BUNDLE_ID="xyz.nextalone.nagram" ;;
-            *)
-              echo "::error::Unknown app name: $DISPLAY_NAME"
-              exit 1
-              ;;
           esac
           echo "bundle_id=$BUNDLE_ID" >> "$GITHUB_OUTPUT"
 
-      - name: Download and Validate IPA
+      - name: Download IPA
         env:
           IPA_URL: ${{ inputs.ipa_url }}
         run: |
@@ -90,68 +90,62 @@ jobs:
             if wget --quiet --no-verbose --tries=3 --waitretry=2 -O "$2" "$1"; then
               return 0
             fi
-            echo "::warning::wget failed for $2, retrying with curl"
             rm -f "$2"
             curl --fail --location --silent --show-error --retry 3 --retry-delay 2 -o "$2" "$1"
           }
           download "$IPA_URL" telegram.ipa
-          file_type=$(file --mime-type -b telegram.ipa)
-          if [[ "$file_type" != "application/x-ios-app" && "$file_type" != "application/zip" ]]; then
-            echo "::error::Validation failed: The downloaded file is not a valid IPA. Detected type: $file_type."
-            exit 1
-          fi
+          unzip -tq telegram.ipa
 
       - name: Get App Version
         run: |
           plist_entry="$(unzip -Z1 telegram.ipa | grep -m1 -E '^Payload/[^/]+\.app/Info\.plist$' || true)"
-          if [[ -z "$plist_entry" ]]; then
-            echo "::error::Could not find app bundle in Payload/"
-            exit 1
-          fi
+          [[ -n "$plist_entry" ]] || exit 1
           plist_dir="$RUNNER_TEMP/tgplist"
           mkdir -p "$plist_dir"
           unzip -q -j -o telegram.ipa "$plist_entry" -d "$plist_dir"
           version="$(plutil -extract CFBundleShortVersionString raw -o - "$plist_dir/Info.plist" | tr -d '\r\n' | tr -c 'A-Za-z0-9._+~-' '_')"
           rm -rf "$plist_dir"
-          if [[ -z "$version" ]]; then
-            echo "::error::Could not read CFBundleShortVersionString from the IPA's Info.plist"
-            exit 1
-          fi
+          [[ -n "$version" ]] || exit 1
           echo "APP_VERSION=$version" >> "$GITHUB_ENV"
 
       - name: Resolve Tweaks
         env:
-          SELECTED_TWEAK: ${{ inputs.tweak }}
+          BUILD_LEAD: ${{ inputs.lead }}
+          BUILD_TGEXTRA: ${{ inputs.tgextra }}
+          BUILD_IQTELE: ${{ inputs.iqtele }}
         run: |
           shopt -s nullglob
-          case "$SELECTED_TWEAK" in
-            "Lead")
-              files=(resources/com.w3ltyyy.lead_*.deb)
-              TWEAK="Lead"
-              VERSION=$(echo "${files[0]}" | sed 's/.*lead_\([^_]*\).*/\1/')
-              ;;
-            "TGExtra")
-              files=(resources/com.choco.tgextra_*.deb)
-              TWEAK="TGExtra"
-              VERSION=$(echo "${files[0]}" | sed -E 's/.*_([0-9]+\.[0-9]+\.[0-9]+)_iphoneos.*/\1/')
-              ;;
-            "iQTele")
-              files=(resources/iQTele_*_rootless.deb)
-              TWEAK="iQTele"
-              VERSION=$(echo "${files[0]}" | sed -E 's/.*iQTele_([^_]+)_rootless.*/\1/')
-              ;;
-          esac
-          DEB_FILE="${files[0]}"
-          VERSION="$(printf '%s' "$VERSION" | tr -c 'A-Za-z0-9._+~-' '_')"
-          printf '%s\t%s\t%s\n' "$TWEAK" "$DEB_FILE" "$VERSION" > "$RUNNER_TEMP/tweaks.tsv"
-          echo "Selected tweak: $TWEAK → $DEB_FILE (v$VERSION)"
+          list="$RUNNER_TEMP/tweaks.tsv"
+          : > "$list"
+
+          add_tweak() {
+            [[ -f "$2" ]] || exit 1
+            version="$(printf '%s' "$3" | tr -c 'A-Za-z0-9._+~-' '_')"
+            printf '%s\t%s\t%s\n' "$1" "$2" "$version" >> "$list"
+            echo "Selected tweak: $1 → $2 (v$version)"
+          }
+
+          if [[ "$BUILD_LEAD" == "true" ]]; then
+            files=(resources/com.w3ltyyy.lead_*.deb)
+            add_tweak "Lead" "${files[0]}" "$(echo "${files[0]}" | sed 's/.*lead_\([^_]*\).*/\1/')"
+          fi
+
+          if [[ "$BUILD_TGEXTRA" == "true" ]]; then
+            files=(resources/com.choco.tgextra_*.deb)
+            add_tweak "TGExtra" "${files[0]}" "$(echo "${files[0]}" | sed -E 's/.*_([0-9]+\.[0-9]+\.[0-9]+)_iphoneos.*/\1/')"
+          fi
+
+          if [[ "$BUILD_IQTELE" == "true" ]]; then
+            files=(resources/iQTele_*_rootless.deb)
+            add_tweak "iQTele" "${files[0]}" "$(echo "${files[0]}" | sed -E 's/.*iQTele_([^_]+)_rootless.*/\1/')"
+          fi
 
       - name: Cache zxPluginsInject
         id: zx_cache
         uses: actions/cache@v6
         with:
           path: ${{ github.workspace }}/zxPluginsInject.dylib
-          key: zxPluginsInject-${{ runner.os }}-v1
+          key: zxPluginsInject-${{ runner.os }}-${{ env.SDK_VERSION }}-${{ env.ZXPI_MIN_IOS }}-v1
 
       - name: Install Dependencies
         if: steps.zx_cache.outputs.cache-hit != 'true'
@@ -169,7 +163,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ${{ github.workspace }}/theos
-          key: theos-${{ runner.os }}
+          key: theos-${{ runner.os }}-${{ env.SDK_VERSION }}
 
       - name: Install Theos
         if: steps.zx_cache.outputs.cache-hit != 'true' && steps.theos_cache.outputs.cache-hit != 'true'
@@ -218,33 +212,20 @@ jobs:
           if [ "$DISPLAY_NAME" = "Swiftgram" ]; then
             common+=("resources/SwiftgramPro.dylib")
           fi
-          for t in "${common[@]}"; do
-            if [[ ! -f "$t" ]]; then
-              echo "::error::Tweak file $t not found!"
-              exit 1
-            fi
-          done
 
           ipa_list="$RUNNER_TEMP/ipa_list.txt"
           : > "$ipa_list"
 
           while IFS=$'\t' read -r TWEAK DEB_FILE TWEAK_VERSION; do
-            if [[ ! -f "$DEB_FILE" ]]; then
-              echo "::error::Tweak file $DEB_FILE not found!"
-              exit 1
-            fi
             ipa_name="${DISPLAY_NAME}_${APP_VERSION}_${TWEAK}_${TWEAK_VERSION}.ipa"
             echo "::group::Building $ipa_name"
             cyan -i telegram.ipa \
               -o "$ipa_name" \
               -f "${common[@]}" "$DEB_FILE" \
               -n "$DISPLAY_NAME" \
-              -b "$BUNDLE_ID"
+              -b "$BUNDLE_ID" </dev/null
             echo "::endgroup::"
-            if [[ ! -f "$ipa_name" ]]; then
-              echo "::error::Build failed: $ipa_name was not produced"
-              exit 1
-            fi
+            [[ -f "$ipa_name" ]] || exit 1
             echo "$ipa_name" >> "$ipa_list"
           done < "$RUNNER_TEMP/tweaks.tsv"
 
@@ -260,11 +241,7 @@ jobs:
           if [[ "$(uname -m)" == "x86_64" ]]; then cpu='amd64|x86_64|x64|universal|all'; else cpu='arm64|aarch64|universal|all'; fi
           assets=$(gh release view --repo asdfzxcvbn/ipapatch --json assets --jq '.assets[].name')
           asset=$(grep -iE 'darwin|macos' <<<"$assets" | grep -viE '\.(sha256|sha512|sig|asc|txt|pem|md5)$' | grep -iE "$cpu" | sed -n 1p || true)
-          if [[ -z "$asset" ]]; then
-            echo "::error::No matching ipapatch asset. Available assets:"
-            echo "$assets"
-            exit 1
-          fi
+          [[ -n "$asset" ]] || exit 1
           dl="$RUNNER_TEMP/ipapatch"; rm -rf "$dl"; mkdir -p "$dl"
           gh release download --repo asdfzxcvbn/ipapatch --pattern "$asset" --dir "$dl"
           case "$asset" in
@@ -272,7 +249,7 @@ jobs:
             *.zip) unzip -q -o "$dl/$asset" -d "$dl" ;;
           esac
           bin=$(find "$dl" -type f -iname 'ipapatch*' ! -name '*.tar.gz' ! -name '*.tgz' ! -name '*.zip' | sed -n 1p)
-          [[ -n "$bin" ]] || { echo "::error::ipapatch binary not found in $asset"; exit 1; }
+          [[ -n "$bin" ]] || exit 1
           chmod +x "$bin"
           "$bin" --version || true
 
@@ -303,7 +280,7 @@ jobs:
             tmp="$RUNNER_TEMP/ext_patch"; rm -rf "$tmp"; mkdir -p "$tmp"
 
             unzip -q -j "$ipa" "Payload/*.app/Frameworks/$dylib" -d "$tmp" || true
-            [[ -f "$tmp/$dylib" ]] || { echo "::error::$dylib not found in $ipa"; exit 1; }
+            [[ -f "$tmp/$dylib" ]] || exit 1
 
             "$bin" --input "$ipa" --output "$tmp/patched.ipa" --dylib "$tmp/$dylib" --plugins-only --noconfirm </dev/null
             unzip -tq "$tmp/patched.ipa"
@@ -312,7 +289,7 @@ jobs:
               unzip -q -o "$tmp/patched.ipa" "Payload/*.app/PlugIns/$pat" -d "$tmp/p" || true
             done
             n=$(find "$tmp/p" -type d -name '*.appex' 2>/dev/null | wc -l | tr -d ' ')
-            [[ "$n" -ge 1 ]] || { echo "::error::No notification extensions found in patched IPA"; exit 1; }
+            [[ "$n" -ge 1 ]] || exit 1
 
             cp "$ipa" "$tmp/final.ipa"
             (cd "$tmp/p" && zip -qry "$tmp/final.ipa" Payload)
@@ -333,11 +310,10 @@ jobs:
             echo "::endgroup::"
           done < "$IPA_LIST"
 
-      - name: Create Release
+      - name: Create or Update Release
         env:
           GH_TOKEN: ${{ github.token }}
           DISPLAY_NAME: ${{ inputs.display_name }}
-          TWEAK: ${{ inputs.tweak }}
         run: |
           slug="$(printf '%s' "$DISPLAY_NAME" | tr '[:upper:]' '[:lower:]')"
           tag="${slug}-${APP_VERSION}"
@@ -347,13 +323,16 @@ jobs:
             files+=("$f")
           done < "$IPA_LIST"
 
-          if gh release view "$tag" --json assets --jq '.assets[].name' > "$RUNNER_TEMP/release_assets.txt" 2>/dev/null; then
-            while IFS= read -r old_asset; do
-              gh release delete-asset "$tag" "$old_asset" --yes
-            done < <(grep -E "^${DISPLAY_NAME}_${APP_VERSION}_${TWEAK}_.+\.ipa$" "$RUNNER_TEMP/release_assets.txt" || true)
-          fi
-
           if gh release view "$tag" >/dev/null 2>&1; then
+            assets="$(gh release view "$tag" --json assets --jq '.assets[].name')"
+            while IFS=$'\t' read -r TWEAK _ _; do
+              prefix="${DISPLAY_NAME}_${APP_VERSION}_${TWEAK}_"
+              while IFS= read -r old_asset; do
+                if [[ "$old_asset" == "$prefix"*.ipa ]]; then
+                  gh release delete-asset "$tag" "$old_asset" --yes </dev/null
+                fi
+              done <<<"$assets"
+            done < "$RUNNER_TEMP/tweaks.tsv"
             gh release upload "$tag" "${files[@]}" --clobber
           else
             gh release create "$tag" \
@@ -407,7 +386,7 @@ jobs:
             echo
             echo '### 🚀 Release'
             echo
-            echo "Release \`${RELEASE_TAG}\` has been updated with this IPA:"
+            echo "Release \`${RELEASE_TAG}\` has been updated with:"
             echo
             while IFS= read -r f; do
               echo "- \`$f\`"
