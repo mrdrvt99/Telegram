@@ -302,14 +302,6 @@
           "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/turrit-1.6.4/Turrit_1.6.4_Lead_2.0.4.ipa",
           "size": 110911581,
           "minOSVersion": "15.0"
-        },
-        {
-          "version": "1.6.2-Lead2.0.4",
-          "date": "2026-12-08T17:12:40Z",
-          "localizedDescription": "Turrit 1.6.2 with Lead 2.0.4",
-          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/turrit-1.6.2/Turrit_1.6.2_Lead_2.0.4.ipa",
-          "size": 109008986,
-          "minOSVersion": "15.0"
         }
       ]
     },
@@ -349,14 +341,6 @@
           "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/turrit-1.6.4/Turrit_1.6.4_TGExtra_1.7.10.ipa",
           "size": 109622550,
           "minOSVersion": "15.0"
-        },
-        {
-          "version": "1.6.2-TGExtra1.7.10",
-          "date": "2026-12-08T17:12:40Z",
-          "localizedDescription": "Turrit 1.6.2 with TGExtra 1.7.10",
-          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/turrit-1.6.2/Turrit_1.6.2_TGExtra_1.7.10.ipa",
-          "size": 107719956,
-          "minOSVersion": "15.0"
         }
       ]
     },
@@ -367,11 +351,11 @@
       "subtitle": "Turrit + iQTele",
       "localizedDescription": "Turrit pre-patched with iQTele.",
       "category": "social",
-      "version": "1.6.4-iQTele1.6",
-      "versionDate": "2026-12-22T21:53:43Z",
-      "versionDescription": "Turrit 1.6.4 with iQTele 1.6",
-      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/turrit-1.6.4/Turrit_1.6.4_iQTele_1.6.ipa",
-      "size": 110498382,
+      "version": "1.6.4-iQTele1.7",
+      "versionDate": "2026-12-26T11:54:07Z",
+      "versionDescription": "Turrit 1.6.4 with iQTele 1.7",
+      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/turrit-1.6.4/Turrit_1.6.4_iQTele_1.7.ipa",
+      "size": 110677900,
       "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Turrit.png",
       "tintColor": "1E90FF",
       "screenshotURLs": [],
@@ -390,19 +374,11 @@
       },
       "versions": [
         {
-          "version": "1.6.4-iQTele1.6",
-          "date": "2026-12-22T21:53:43Z",
-          "localizedDescription": "Turrit 1.6.4 with iQTele 1.6",
-          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/turrit-1.6.4/Turrit_1.6.4_iQTele_1.6.ipa",
-          "size": 110498382,
-          "minOSVersion": "15.0"
-        },
-        {
-          "version": "1.6.2-iQTele1.6",
-          "date": "2026-12-08T17:12:38Z",
-          "localizedDescription": "Turrit 1.6.2 with iQTele 1.6",
-          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/turrit-1.6.2/Turrit_1.6.2_iQTele_1.6.ipa",
-          "size": 108525550,
+          "version": "1.6.4-iQTele1.7",
+          "date": "2026-12-26T11:54:07Z",
+          "localizedDescription": "Turrit 1.6.4 with iQTele 1.7",
+          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/turrit-1.6.4/Turrit_1.6.4_iQTele_1.7.ipa",
+          "size": 110677900,
           "minOSVersion": "15.0"
         }
       ]
