@@ -93,11 +93,11 @@
       "subtitle": "Swiftgram + iQTele",
       "localizedDescription": "Swiftgram pre-patched with iQTele.",
       "category": "social",
-      "version": "13.5-iQTele1.6",
-      "versionDate": "2026-12-12T06:42:25Z",
-      "versionDescription": "Swiftgram 13.5 with iQTele 1.6",
-      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/swiftgram-13.5/Swiftgram_13.5_iQTele_1.6.ipa",
-      "size": 104463921,
+      "version": "13.5-iQTele1.7",
+      "versionDate": "2026-12-26T11:20:46Z",
+      "versionDescription": "Swiftgram 13.5 with iQTele 1.7",
+      "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/swiftgram-13.5/Swiftgram_13.5_iQTele_1.7.ipa",
+      "size": 104713682,
       "iconURL": "https://raw.githubusercontent.com/mrdrvt99/Telegram/main/assets/Swiftgram.png",
       "tintColor": "0088CC",
       "screenshotURLs": [],
@@ -116,11 +116,11 @@
       },
       "versions": [
         {
-          "version": "13.5-iQTele1.6",
-          "date": "2026-12-12T06:42:25Z",
-          "localizedDescription": "Swiftgram 13.5 with iQTele 1.6",
-          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/swiftgram-13.5/Swiftgram_13.5_iQTele_1.6.ipa",
-          "size": 104463921,
+          "version": "13.5-iQTele1.7",
+          "date": "2026-12-26T11:20:46Z",
+          "localizedDescription": "Swiftgram 13.5 with iQTele 1.7",
+          "downloadURL": "https://github.com/mrdrvt99/Telegram/releases/download/swiftgram-13.5/Swiftgram_13.5_iQTele_1.7.ipa",
+          "size": 104713682,
           "minOSVersion": "15.0"
         }
       ]
